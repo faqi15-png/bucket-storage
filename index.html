@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bucket Storage - Universitas Pamulang</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">BS</div>
+        <div>
+          <h1>Bucket Storage</h1>
+          <span>Universitas Pamulang</span>
+        </div>
+      </div>
+      <button class="primary-btn sidebar-create" id="createBucketBtn">+ Buat bucket</button>
+      <button class="all-buckets-btn" id="allBucketsBtn">Semua bucket</button>
+      <nav class="bucket-list" id="bucketList" aria-label="Daftar bucket"></nav>
+      <div class="storage-footer" id="storageFooter">Total terpakai: 0 B dari 0 bucket</div>
+    </aside>
+
+    <main class="main-content">
+      <section id="workspace" class="workspace">
+        <header class="content-card bucket-header">
+          <div class="header-top">
+            <div>
+              <h2 id="bucketTitle">Bucket</h2>
+              <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+            </div>
+            <button class="danger-btn" id="deleteBucketBtn">Hapus bucket</button>
+          </div>
+          <div class="toolbar">
+            <div class="search-wrap">
+              <input id="searchInput" type="search" placeholder="Cari nama..." autocomplete="off">
+              <button id="clearSearchBtn" class="clear-search" title="Hapus pencarian" aria-label="Hapus pencarian">×</button>
+            </div>
+            <button class="secondary-btn" id="createFolderBtn">Folder baru</button>
+            <button class="primary-btn" id="uploadBtn">Unggah file</button>
+            <button class="secondary-btn" id="uploadFolderBtn">Unggah folder</button>
+            <input id="fileInput" type="file" multiple accept=".pdf,.docx,.xlsx,.jpg,.jpeg" hidden>
+            <input id="folderInput" type="file" webkitdirectory multiple hidden>
+          </div>
+        </header>
+
+        <section class="dropzone" id="dropzone">
+          <div class="drop-icon">↑</div>
+          <strong id="dropText">Seret file ke sini untuk mengunggah</strong>
+        </section>
+
+        <section class="content-card">
+          <div id="searchStatus" class="search-status" hidden></div>
+          <div id="tableContainer"></div>
+        </section>
+      </section>
+
+      <section id="allBucketsView" class="all-buckets-view" hidden>
+        <div class="view-heading">
+          <h2>Semua bucket</h2>
+          <p>Ringkasan penyimpanan Universitas Pamulang</p>
+        </div>
+        <div id="bucketCards" class="bucket-cards"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <p id="modalError" class="modal-error" hidden></p>
+      <div class="modal-actions">
+        <button class="secondary-btn" id="modalCancel">Batal</button>
+        <button class="primary-btn" id="modalConfirm">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
